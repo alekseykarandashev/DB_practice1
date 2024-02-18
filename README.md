@@ -2,9 +2,9 @@
 
 Данный репозиторий предназначен для выполнения и сдачи контрольной работы №1.
 
-Методические указания доступны [здесь](https://github.com/db-course/syllabus/blob/master/tests/test1.md).
+[Методические указания по выполнению контрольной работы](https://github.com/db-course/syllabus/blob/master/tests/test1.md).
 
-Инструкции по порядку сдачи можно почитать [здесь](https://github.com/db-course/syllabus/blob/master/git.md).
+[Инструкции по использованию git для сдачи](https://github.com/db-course/syllabus/blob/master/git.md).
 
 1. Форкните данный репозиторий.
 1. Клонируйте его на свой компьютер.
