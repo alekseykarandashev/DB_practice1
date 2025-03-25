@@ -65,15 +65,15 @@ R8=R4[MakerFirm]\R7;
 4) Участие студентов в конкурсах
 R1[FIO,Work,Contest];
 R2[Contest,Organization];
-R3[FIO,Group];
-R4[Group,Institute];
+R3[FIO,Groups];
+R4[Groups,Institute];
 1. Группы, студенты которых принимают участие во всех конкурсах.
-R4=(R1*R3)[Contest,Group]/R2[Contest,];
+R5=(R1*R3)[Contest,Groups]/R2[Contest];
 
 2. Организации, которые проводили несколько конкурсов.
-R4=R2[Contest=>C,Organization=>O];
-R5=R2#R4;
-R6=R5[Contest<>C,Organization==O][Organization];
+R5=R2[Contest=>C,Organization=>O];
+R6=R2#R4;
+R7=R6[Contest<>C and Organization==O][Organization];
 
 
 Тексты заданий писать не требуется. Только номер и решение.
