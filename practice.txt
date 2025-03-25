@@ -1,7 +1,16 @@
-1) Напишите здесь название предметной области
-1.
-R5 = (R1*R4)[A,B]...
-...
+Группа: v3441, вариант: 15
+R1[FIO,NameOfWork, NameOfGrant];
+R2[NameOfGrant,Country];
+R3[FIO,GroupNumber];
+R4[GroupNumber,Institut];
+
+1) Международные студенческие гранты 
+1. Гранты, на которые претендуют только студенты группы 4110
+R5=R1*R3;
+R6=R5[GroupNumber==4110][NameOfGrant];
+R7=R6*R5;
+R8=R7[GroupNumber<>4110][NameOfGrant];
+R9=R6[NameOfGrant]\R8;
 2.
 ...
 2) Напишите здесь название предметной области
