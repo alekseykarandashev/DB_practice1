@@ -42,14 +42,33 @@ R9=R7#R8;
 R10=R9[Organization<>O and Fund==F][Fund];
 
 3) Производство деталей
-1. Изделия, которые производятся только на экспорт (все заказчики в других странах).
+R1[Cipher, Name, Material,MakerFirm];
+R2[NumberOfDelivery,Cipher,Quantity,CustomerFirm];
+R3[Firm,Country];
 
-2. Производителей, которые работают только с одним заказчиком.
+1. Изделия, которые производятся только на экспорт (все заказчики в других странах). (Шифра изделия в выводе достаточно?)
+R4=R3[Firm=>MakerFirm,Country=>CountryMaker];
+R5=R3[Firm=>CustomerFirm,Country=>CountryCustomer];
+R6=R1*R2*R4*R5;
+R7=R6[CountryMaker==CountryCustomer][Cipher];
+R8=R2[Cipher]\R7;
+
+2. Производителей, которые работают только с одним заказчиком. 
+
+R4=(R1*R2)[MakerFirm,CustomerFirm];
+R5=R4[MakerFirm=>M,CustomerFirm=>C];
+R6=R4#R5;
+R7=R6[MakerFirm==M and CustomerFirm<>C][MakerFirm];
+R8=R4[MakerFirm]\R7;
 
 
 4) Участие студентов в конкурсах
-
+R1[FIO,Work,Contest];
+R2[Contest,Organization];
+R3[FIO,Group];
+R4[Group,Institute];
 1. Группы, студенты которых принимают участие во всех конкурсах.
+
 2. Организации, которые проводили несколько конкурсов.
 
 
