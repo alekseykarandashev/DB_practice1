@@ -72,7 +72,7 @@ R5=(R1*R3)[Contest,Groups]/R2[Contest];
 
 2. Организации, которые проводили несколько конкурсов.
 R5=R2[Contest=>C,Organization=>O];
-R6=R2#R4;
+R6=R2#R5;
 R7=R6[Contest<>C and Organization==O][Organization];
 
 
