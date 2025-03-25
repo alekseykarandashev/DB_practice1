@@ -68,9 +68,12 @@ R2[Contest,Organization];
 R3[FIO,Group];
 R4[Group,Institute];
 1. Группы, студенты которых принимают участие во всех конкурсах.
+R4=(R1*R3)[Contest,Group]/R2[Contest,];
 
 2. Организации, которые проводили несколько конкурсов.
-
+R4=R2[Contest=>C,Organization=>O];
+R5=R2#R4;
+R6=R5[Contest<>C,Organization==O][Organization];
 
 
 Тексты заданий писать не требуется. Только номер и решение.
